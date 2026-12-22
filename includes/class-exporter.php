@@ -298,7 +298,7 @@ class EIM_Exporter {
         $batch_size  = max( 1, absint( apply_filters( 'eim_export_stream_batch_size', 250, $context ) ) );
         $page        = 1;
 
-        fputcsv( $stream, $headers );
+        fputcsv( $stream, $headers, ',', '"', '\\' );
 
         do {
             $raw_count    = 0;
@@ -313,7 +313,7 @@ class EIM_Exporter {
             foreach ( $this->query_attachment_ids_page( $page_context, $raw_count ) as $attachment_id ) {
                 $attachment = get_post( $attachment_id );
                 if ( $attachment instanceof WP_Post ) {
-                    fputcsv( $stream, $this->build_export_row( $attachment, $column_keys, $context ) );
+                    fputcsv( $stream, $this->build_export_row( $attachment, $column_keys, $context ), ',', '"', '\\' );
                 }
             }
 

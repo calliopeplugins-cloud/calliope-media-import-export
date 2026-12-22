@@ -236,7 +236,7 @@ class EIM_Admin {
 
         $sample_image_url = defined( 'EIM_URL' ) ? EIM_URL . 'assets/images/eim-sample.png' : '';
 
-        fputcsv( $output, $headers );
+        fputcsv( $output, $headers, ',', '"', '\\' );
         fputcsv(
             $output,
             [
@@ -248,7 +248,10 @@ class EIM_Admin {
                 'Sample caption',
                 'Sample description',
                 'Sample title',
-            ]
+            ],
+            ',',
+            '"',
+            '\\'
         );
 
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the browser output stream after writing the CSV.
