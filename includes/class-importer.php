@@ -3175,7 +3175,7 @@ class EIM_Importer {
                 continue;
             }
 
-            $rows[] = str_getcsv( $line, $delimiter );
+            $rows[] = str_getcsv( $line, $delimiter, '"', '\\' );
         }
 
         if ( empty( $rows ) ) {
@@ -3301,7 +3301,7 @@ class EIM_Importer {
             $score  = 0;
 
             foreach ( $sample_lines as $line ) {
-                $column_count = count( str_getcsv( $line, $candidate ) );
+                $column_count = count( str_getcsv( $line, $candidate, '"', '\\' ) );
                 $counts[]     = $column_count;
                 if ( $column_count > 1 ) {
                     $score += $column_count;
@@ -3360,7 +3360,7 @@ class EIM_Importer {
             return false;
         }
 
-        $row = fgetcsv( $handle, 0, $delimiter );
+        $row = fgetcsv( $handle, 0, $delimiter, '"', '\\' );
         if ( false === $row ) {
             return false;
         }
@@ -3369,7 +3369,7 @@ class EIM_Importer {
             $row[0] = $this->strip_utf8_bom( (string) $row[0] );
 
             if ( 1 === count( $row ) && preg_match( '/^sep=.+$/i', trim( (string) $row[0] ) ) ) {
-                $row = fgetcsv( $handle, 0, $delimiter );
+                $row = fgetcsv( $handle, 0, $delimiter, '"', '\\' );
                 if ( false === $row ) {
                     return false;
                 }
